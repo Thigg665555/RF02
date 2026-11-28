@@ -243,9 +243,9 @@ function loadOrder(){try{orderData=JSON.parse(sessionStorage.getItem('ruralCheck
   const phoneUpsell=!!orderData.phoneUpsell, carUpsell=!!orderData.carUpsell;
   const finalQty=baseQty+(phoneUpsell?100:0)+(carUpsell?200:0);
   const total=campaignBaseAmount(baseQty)+(phoneUpsell?17:0)+(carUpsell?22:0);
-  if(baseQty<40||total>100.0001||Number(orderData.total)>100.0001){
-    showToast('Pedido acima do limite de R$ 100,00. Volte à campanha e ajuste as cotas.');
-    $('paymentStatus').textContent='Pedido acima do limite permitido';
+  if(!Number.isSafeInteger(baseQty)||baseQty<40||!Number.isFinite(total)||total<=0){
+    showToast('Quantidade inválida. Volte à campanha e selecione pelo menos 40 cotas.');
+    $('paymentStatus').textContent='Quantidade inválida';
     $('paidButton').disabled=true;
     return false;
   }
