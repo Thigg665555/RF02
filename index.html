@@ -28,7 +28,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#f1f1f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:11px}
-button{font:inherit;cursor:pointer;border:0}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 /* Barra superior fixa, alinhada à coluna central do site */
 .topbar{position:fixed;z-index:50;top:0;left:0;width:100%;height:40px;background:#111}
@@ -91,6 +91,8 @@ body.menu-open{overflow:hidden}
 .qty-minus{width:14px;height:14px;border:1px solid #92999c;border-radius:50%;background:#fff;color:#697176;font-size:12px;line-height:11px;padding:0;flex:0 0 14px}
 .qty-value{height:28px;flex:1;min-width:0;border:1px solid #dedede;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;letter-spacing:.2px}
 .qty-plus{width:14px;height:14px;border-radius:50%;background:#7c858a;color:#fff;font-size:13px;line-height:13px;padding:0;flex:0 0 14px}
+/* Evita zoom por toque duplo ao alterar rapidamente a quantidade no celular. */
+.quantity-box button,.quick button{touch-action:manipulation;-ms-touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .quick{height:42px;margin:4px 8px 3px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .quick button{position:relative;border-radius:4px;background:#030303;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 3px}
 .quick .amount{font-size:17px;line-height:18px;font-weight:700}
