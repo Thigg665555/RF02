@@ -2,12 +2,12 @@
    <meta charset="utf-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
-   <meta name="theme-color" content="#000000">
+   <meta name="theme-color" content="#168d52">
 
   <!-- Facebook verificador de dominio -->
     
   <!-- Cabeçalho -->
-<title>Participação registrada - Rota 22 Premiações</title>
+<title>Prévia de teste - Página pós-compra</title>
 <meta name="description" content="Participe e concorra a prêmios incríveis!">
 <meta property="og:title" content="Rota 22 Premiações">
 <meta property="og:description" content="Participe e concorra a prêmios incríveis!">
@@ -2602,5 +2602,150 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 })();
 </script>
+
+
+
+<!-- TEMA DE TESTE: branco e verde, sem cabeçalho/logo ou rodapé antigo -->
+<style id="test-page-white-green-theme">
+  html, body, body.dark {
+    min-height:100%;
+    background:#f3f5f4 !important;
+    color:#202923 !important;
+  }
+  body { font-family:Montserrat,Arial,Helvetica,sans-serif !important; }
+  .Header_appHeader__3lDdI, .black-bar, #mobileMenu,
+  .container-fluid.rodape, .app-bottom { display:none !important; }
+  #__next { background:#f3f5f4 !important; min-height:100vh; }
+  .container.app-main {
+    width:100% !important;
+    max-width:560px !important;
+    margin:0 auto !important;
+    padding:16px 12px 28px !important;
+    background:#f3f5f4 !important;
+  }
+  #post-payment-preview {
+    display:flex !important;
+    flex-direction:column;
+    gap:12px;
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    color:#202923 !important;
+  }
+  #post-payment-preview .preview-disclaimer {
+    background:linear-gradient(135deg,#087848 0%,#15945b 100%) !important;
+    border:1px solid #087848 !important;
+    border-radius:12px !important;
+    color:#fff !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.08) !important;
+  }
+  #post-payment-preview .preview-disclaimer i { color:#d8ffe5 !important; }
+  #post-payment-preview .preview-disclaimer small { color:#e1f5e8 !important; }
+  #post-payment-preview .postpay-numbers-card {
+    background:#fff !important;
+    border:1px solid #dce9e0 !important;
+    border-radius:12px !important;
+    box-shadow:0 3px 12px rgba(20,70,42,.07) !important;
+    color:#202923 !important;
+  }
+  #post-payment-preview .postpay-number-header h2 { color:#17251c !important; }
+  #post-payment-preview .postpay-demo-tag {
+    background:#e8f5ed !important;
+    border:1px solid #b8dfc6 !important;
+    color:#087848 !important;
+  }
+  #post-payment-preview .postpay-number-intro { color:#65736a !important; }
+  #post-payment-preview .postpay-summary-item {
+    background:#f4faf6 !important;
+    border:1px solid #dceee2 !important;
+  }
+  #post-payment-preview .postpay-summary-label,
+  #post-payment-preview .postpay-summary-sub { color:#6d7d72 !important; }
+  #post-payment-preview .postpay-summary-value { color:#087848 !important; }
+  #post-payment-preview #postpay-search {
+    background:#fff !important;
+    color:#202923 !important;
+    border:1px solid #cbdccf !important;
+  }
+  #post-payment-preview #postpay-search::placeholder { color:#89968d !important; }
+  #post-payment-preview #postpay-search:focus {
+    border-color:#168d52 !important;
+    box-shadow:0 0 0 3px rgba(22,141,82,.12) !important;
+  }
+  #post-payment-preview #postpay-copy-all {
+    background:#168d52 !important;
+    border:1px solid #168d52 !important;
+    color:#fff !important;
+  }
+  #post-payment-preview #postpay-copy-all:hover { background:#087848 !important; }
+  #post-payment-preview .postpay-number-count { color:#087848 !important; }
+  #post-payment-preview .postpay-number-count span:last-child { color:#758279 !important; }
+  #post-payment-preview .postpay-number {
+    background:#eaf6ee !important;
+    border:1px solid #c5e5d0 !important;
+    color:#087848 !important;
+    box-shadow:none !important;
+  }
+  #post-payment-preview .postpay-no-results {
+    background:#f7fbf8 !important;
+    border-color:#cbdccf !important;
+    color:#65736a !important;
+  }
+  #post-payment-preview .postpay-copy-feedback { color:#087848 !important; }
+  #post-payment-preview .postpay-note {
+    background:#f5faf6 !important;
+    border:1px solid #dce9e0 !important;
+    color:#65736a !important;
+  }
+  #post-payment-preview .postpay-note strong { color:#087848 !important; }
+  #post-payment-preview #postpay-open-offer {
+    background:linear-gradient(135deg,#087848 0%,#15945b 100%) !important;
+    color:#fff !important;
+    border:0 !important;
+    box-shadow:0 3px 8px rgba(8,120,72,.18) !important;
+  }
+  #postpay-upsell-modal .postpay-modal-backdrop { background:rgba(12,28,18,.58) !important; }
+  #postpay-upsell-modal .postpay-modal-dialog {
+    background:#fff !important;
+    border:1px solid #dce9e0 !important;
+    color:#202923 !important;
+    box-shadow:0 18px 55px rgba(0,0,0,.22) !important;
+  }
+  #postpay-upsell-modal .postpay-modal-close {
+    background:#eef5f0 !important;
+    color:#365342 !important;
+  }
+  #postpay-upsell-modal .postpay-modal-kicker {
+    background:#e8f5ed !important;
+    color:#087848 !important;
+  }
+  #postpay-upsell-modal .postpay-modal-title { color:#17251c !important; }
+  #postpay-upsell-modal .postpay-modal-intro { color:#65736a !important; }
+  #postpay-upsell-modal .postpay-modal-option {
+    background:#f8fbf9 !important;
+    border:1px solid #dce9e0 !important;
+  }
+  #postpay-upsell-modal .postpay-modal-option.featured {
+    background:#eef8f1 !important;
+    border-color:#168d52 !important;
+  }
+  #postpay-upsell-modal .postpay-modal-option-title,
+  #postpay-upsell-modal .postpay-modal-option-price { color:#17251c !important; }
+  #postpay-upsell-modal .postpay-modal-option-detail { color:#65736a !important; }
+  #postpay-upsell-modal .postpay-modal-option-badge {
+    background:#dff2e5 !important;
+    color:#087848 !important;
+  }
+  #postpay-upsell-modal .postpay-modal-cta {
+    background:linear-gradient(135deg,#087848,#15945b) !important;
+    color:#fff !important;
+  }
+  #postpay-upsell-modal .postpay-modal-footnote { color:#718077 !important; }
+  #postpay-upsell-modal .postpay-modal-decline { color:#65736a !important; }
+  @media(max-width:600px) {
+    .container.app-main { padding:10px 9px 24px !important; }
+    #post-payment-preview { gap:10px; }
+  }
+</style>
 
 </body></html>
