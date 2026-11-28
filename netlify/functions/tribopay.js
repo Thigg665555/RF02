@@ -1,3 +1,4 @@
+
 'use strict';
 
 // netlify/functions/tribopay.js
@@ -6,14 +7,31 @@
 const API_BASE = 'https://api.tribopay.com.br/api/public/v1';
 
 const MIN_QUANTITY = 40;
-const MAX_QUANTITY = 10000;
 
-// Mesma regra exibida na página da campanha. Valores em centavos.
+// Cálculo dos pacotes sem limite de 500 cotas.
+// Valores em centavos.
 function campaignBaseAmountCents(quantity) {
-  if (quantity >= 500) return 10000;
-  if (quantity >= 300) return 5000;
-  if (quantity >= 100) return 2000;
-  return quantity * 29;
+  let remaining = Math.max(0, Math.floor(Number(quantity) || 0));
+  let totalCents = 0;
+
+  const packages = [
+    { quantity: 500, priceCents: 10000 },
+    { quantity: 300, priceCents: 5000 },
+    { quantity: 100, priceCents: 2000 }
+  ];
+
+  for (const pack of packages) {
+    const count = Math.floor(remaining / pack.quantity);
+
+    if (count > 0) {
+      totalCents += count * pack.priceCents;
+      remaining -= count * pack.quantity;
+    }
+  }
+
+  totalCents += remaining * 29;
+
+  return Math.round(totalCents);
 }
 
 const REQUEST_TIMEOUT_MS = 25000;
@@ -107,7 +125,9 @@ function isValidCpf(value) {
 }
 
 function calculateAmountCents(quantity, phoneUpsell, carUpsell) {
-  return campaignBaseAmountCents(quantity) + (phoneUpsell ? 1700 : 0) + (carUpsell ? 2200 : 0);
+  return campaignBaseAmountCents(quantity) +
+    (phoneUpsell ? 1700 : 0) +
+    (carUpsell ? 2200 : 0);
 }
 
 function formatBrazilianAmount(cents) {
@@ -361,14 +381,14 @@ async function createPix(event, config) {
     });
   }
 
+  // Sem limite máximo de cotas.
   if (
-    !Number.isInteger(quantity) ||
-    quantity < MIN_QUANTITY ||
-    quantity > MAX_QUANTITY
+    !Number.isSafeInteger(quantity) ||
+    quantity < MIN_QUANTITY
   ) {
     return reply(event, 400, {
       status: 'error',
-      error: `A quantidade deve estar entre ${MIN_QUANTITY} e ${MAX_QUANTITY} cotas.`
+      error: `A quantidade deve ser um número inteiro de pelo menos ${MIN_QUANTITY} cotas.`
     });
   }
 
@@ -376,8 +396,16 @@ async function createPix(event, config) {
   // Conferimos o total com a mesma regra de descontos da página.
 
   const amountCentsFromPage = Math.round(amountReais * 100);
-  const expectedAmountCents = calculateAmountCents(quantity, phoneUpsell, carUpsell);
-  const finalQuantity = quantity + (phoneUpsell ? 100 : 0) + (carUpsell ? 200 : 0);
+  const expectedAmountCents = calculateAmountCents(
+    quantity,
+    phoneUpsell,
+    carUpsell
+  );
+
+  const finalQuantity =
+    quantity +
+    (phoneUpsell ? 100 : 0) +
+    (carUpsell ? 200 : 0);
 
   if (
     !Number.isFinite(amountReais) ||
